@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#0f5c5c">
+<title>OPR Umum — One Page Report</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="jenama"><span class="tanda">OPR-Umum</span><span class="oleh">oleh Cikgu Im</span></div>
+  <div class="bar-kanan">
+    <button type="button" id="cipMod" class="cip" hidden></button>
+    <button type="button" id="btnDraf" class="btn-teks">Draf</button>
+    <button type="button" id="btnBaharu" class="btn-teks">Laporan baharu</button>
+  </div>
+</header>
+
+<!-- ============================ SKRIN MULA ============================ -->
+<main id="skrinMula" class="mula">
+  <h1>Sebelum mula menulis</h1>
+  <p class="pengantar">Pilih ke mana laporan ini pergi selepas siap. Pilihan ini boleh ditukar bila-bila masa.</p>
+
+  <div class="pilihan" role="radiogroup" aria-label="Destinasi laporan">
+    <label class="kad-pilih">
+      <input type="radio" name="mod" value="PERANTI">
+      <span class="kad-isi">
+        <strong>Simpan dalam peranti</strong>
+        <span>PDF dimuat turun terus ke telefon atau komputer ini.</span>
+      </span>
+    </label>
+    <label class="kad-pilih">
+      <input type="radio" name="mod" value="EMEL">
+      <span class="kad-isi">
+        <strong>E-mel ke emel peribadi</strong>
+        <span>PDF dihantar ke alamat emel yang anda tetapkan.</span>
+      </span>
+    </label>
+  </div>
+
+  <div id="kotakEmel" class="medan" hidden>
+    <label for="mulaEmel">Alamat emel peribadi</label>
+    <input type="email" id="mulaEmel" autocomplete="email" inputmode="email" placeholder="nama@contoh.com">
+    <p id="notaEmel" class="nota"></p>
+  </div>
+
+  <button type="button" id="btnMula" class="btn-utama">Mula tulis OPR</button>
+
+  <p class="notis">
+    Tiada akaun dan tiada log masuk. Draf, gambar dan alamat emel disimpan dalam pelayar peranti ini sahaja
+    dan boleh dipadam pada bila-bila masa melalui butang Draf.
+  </p>
+
+  <p class="kredit">OPR-Umum · dibina oleh <b>Cikgu Im</b></p>
+</main>
+
+<!-- ============================ SKRIN TULIS ============================ -->
+<main id="skrinTulis" class="tulis" hidden>
+  <section class="borang" aria-label="Borang laporan">
+
+    <details class="blok" id="blokSekolah">
+      <summary>Maklumat sekolah</summary>
+      <div class="medan"><label for="s_nama">Nama sekolah</label><input id="s_nama" maxlength="120"></div>
+      <div class="medan"><label for="s_alamat">Alamat</label><input id="s_alamat" maxlength="200"></div>
+      <div class="medan"><label for="s_logo">Logo sekolah</label><input type="file" id="s_logo" accept="image/*"></div>
+      <div class="dua warna">
+        <div class="medan"><label for="s_warna">Warna tema</label><input type="color" id="s_warna" value="#0f5c5c"></div>
+        <div class="medan"><label for="s_aksen">Warna garis hiasan</label><input type="color" id="s_aksen" value="#e8a317"></div>
+      </div>
+      <div class="medan"><label for="s_fon">Fon laporan</label><select id="s_fon"></select></div>
+      <button type="button" id="btnBuangLogo" class="btn-teks kecil" hidden>Buang logo</button>
+    </details>
+
+    <div class="blok">
+      <h2>Maklumat program</h2>
+      <div class="medan"><label for="f_jenis">Jenis laporan</label><select id="f_jenis"></select>
+        <button type="button" id="btnBuangJenis" class="btn-teks kecil" hidden>Buang jenis ini daripada senarai</button></div>
+      <div class="medan"><label for="f_tajuk" id="l_tajuk">Tajuk</label><input id="f_tajuk" maxlength="150"></div>
+      <div class="dua">
+        <div class="medan"><label for="f_unit" id="l_unit">Unit</label><input id="f_unit" maxlength="100"></div>
+        <div class="medan"><label for="f_anjuran">Anjuran</label><input id="f_anjuran" maxlength="100"></div>
+      </div>
+      <div class="dua">
+        <div class="medan"><label for="f_peringkat">Peringkat</label>
+          <select id="f_peringkat">
+            <option value="">—</option><option>Sekolah</option><option>Daerah</option><option>Negeri</option>
+            <option>Kebangsaan</option><option>Antarabangsa</option>
+          </select>
+        </div>
+        <div class="medan"><label for="f_tempat">Tempat</label><input id="f_tempat" maxlength="100"></div>
+      </div>
+      <div class="dua">
+        <div class="medan"><label for="f_tarikh">Tarikh</label><input type="date" id="f_tarikh"></div>
+        <div class="medan"><label for="f_tarikhTamat">Hingga <span class="pilihan-label">(jika lebih sehari)</span></label><input type="date" id="f_tarikhTamat"></div>
+      </div>
+      <p id="amaranTarikh" class="amaran" hidden>Tarikh "Hingga" lebih awal daripada tarikh mula, jadi ia diabaikan.</p>
+      <div class="medan"><label for="f_masa">Masa</label><input id="f_masa" maxlength="60" placeholder="8.00 pagi – 12.30 tengah hari"></div>
+      <div class="dua">
+        <div class="medan"><label for="f_lelaki" id="l_lelaki">Lelaki</label><input type="number" id="f_lelaki" min="0" max="99999" inputmode="numeric"></div>
+        <div class="medan"><label for="f_perempuan" id="l_perempuan">Perempuan</label><input type="number" id="f_perempuan" min="0" max="99999" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div class="blok">
+      <h2>Isi laporan</h2>
+      <div class="medan"><label for="f_objektif">Objektif</label><textarea id="f_objektif" rows="3" maxlength="700"></textarea></div>
+      <div class="medan"><label for="f_perincian">Perincian aktiviti</label><textarea id="f_perincian" rows="4" maxlength="900"></textarea></div>
+      <div class="medan"><label for="f_kekuatan">Kekuatan</label><textarea id="f_kekuatan" rows="2" maxlength="500"></textarea></div>
+      <div class="medan"><label for="f_penambahbaikan">Penambahbaikan</label><textarea id="f_penambahbaikan" rows="2" maxlength="500"></textarea></div>
+      <div class="medan"><label for="f_rumusan">Rumusan</label><textarea id="f_rumusan" rows="3" maxlength="700"></textarea></div>
+    </div>
+
+    <div class="blok">
+      <h2>Gambar aktiviti</h2>
+      <input type="file" id="pilihGambar" accept="image/*" multiple>
+      <p class="nota">Sehingga 6 gambar. Gambar dikecilkan dalam peranti sebelum digunakan.</p>
+      <ul id="senaraiGambar" class="senarai-gambar"></ul>
+    </div>
+
+    <div class="blok">
+      <h2>Tandatangan</h2>
+      <div class="dua">
+        <div class="medan"><label for="f_penyedia">Disediakan oleh</label><input id="f_penyedia" maxlength="100" autocomplete="name"></div>
+        <div class="medan"><label for="f_jawatanPenyedia">Jawatan</label><input id="f_jawatanPenyedia" maxlength="100"></div>
+      </div>
+      <div class="dua">
+        <div class="medan"><label for="f_penyemak">Disemak oleh</label><input id="f_penyemak" maxlength="100"></div>
+        <div class="medan"><label for="f_jawatanPenyemak">Jawatan</label><input id="f_jawatanPenyemak" maxlength="100"></div>
+      </div>
+    </div>
+
+    <div class="blok tindakan">
+      <label class="akuan">
+        <input type="checkbox" id="akuan">
+        <span>Saya sahkan maklumat ini benar dan kebenaran telah diperoleh untuk gambar yang memaparkan murid.</span>
+      </label>
+      <p id="amaranLimpah" class="amaran" hidden>Kandungan melebihi satu muka surat. Ringkaskan teks atau kurangkan gambar.</p>
+      <button type="button" id="btnJana" class="btn-utama">Jana PDF</button>
+      <p id="statusSimpan" class="nota"></p>
+    </div>
+  </section>
+
+  <section class="pratonton" aria-label="Pratonton laporan">
+    <div id="bingkai" class="bingkai"><div id="muka" class="muka"></div></div>
+  </section>
+</main>
+
+<!-- ============================ DIALOG ============================ -->
+<dialog id="dlgDraf">
+  <h2>Draf dalam peranti ini</h2>
+  <ul id="senaraiDraf" class="senarai-draf"></ul>
+  <div class="dlg-kaki">
+    <button type="button" id="btnPadamSemua" class="btn-bahaya">Padam semua data</button>
+    <button type="button" id="btnTutupDraf" class="btn-teks">Tutup</button>
+  </div>
+</dialog>
+
+<div id="tabir" class="tabir" hidden><div class="tabir-isi"><div class="pusing"></div><p id="tabirTeks">Memproses…</p></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+  integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+  integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
